@@ -1,16 +1,28 @@
+
+
+const selectorlist = {
+usernameField: '[name="username"]',
+passwordField: '[name="password"]',
+loginButton: '.oxd-button',
+sectionTitleTopbar: '.oxd-topbar-header-breadcrumb > .oxd-text',
+wrongCredentialAlert: '.oxd-alert-content'
+}
+
+
 describe('Orange HRM', () => {
   it('Login - Success', () => {
-    cy.visit('https://opensource-demo.orangehrmlive.com/web/index.php/auth/login')
-  cy.get('[name="username"]').type('Admin')
-  cy.get('[name="password"]').type('admin123')
-cy.get('.oxd-button').click()
-cy.get('.oxd-topbar-header-breadcrumb > .oxd-text').contains('Dashboard')
+cy.visit('https://opensource-demo.orangehrmlive.com/web/index.php/auth/login')
+cy.get(selectorlist.usernameField).type('Admin')
+cy.get(selectorlist.passwordField).type('admin123')
+cy.get(selectorlist.loginButton).click()
+cy.get(selectorlist.sectionTitleTopbar).contains('Dashboard')
 })
 it('Login - Fail', () => {
-    cy.visit('https://opensource-demo.orangehrmlive.com/web/index.php/auth/login')
-  cy.get('[name="username"]').type('Test')
-  cy.get('[name="password"]').type('Teste')
-cy.get('.oxd-button').click()
-cy.get('.oxd-alert-content')
+cy.visit('https://opensource-demo.orangehrmlive.com/web/index.php/auth/login')
+cy.get(selectorlist.usernameField).type('Test')
+cy.get(selectorlist.passwordField).type('Teste')
+cy.get(selectorlist.loginButton).click()
+cy.get(selectorlist.wrongCredentialAlert)
+
 })
 })
